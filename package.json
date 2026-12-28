@@ -1,0 +1,9 @@
+{
+  "name": "three-knocks",
+  "version": "1.0.0",
+  "description": "A personal agent that may interrupt you three times a day, and has to earn each knock back.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "demo": "node server.js --demo", "test": "node --test" }
+}

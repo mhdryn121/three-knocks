@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Knocks</title>
+<meta name="description" content="A personal agent that may interrupt you three times a day, and has to earn each knock back.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="door" id="door" aria-label="Your front door">
+    <svg viewBox="0 0 520 640" role="img" aria-labelledby="door-text">
+      <title id="door-text">The assistant waits at the door in its jumper.</title>
+      <defs>
+        <clipPath id="outside"><rect x="70" y="50" width="380" height="350"/></clipPath>
+        <clipPath id="jumper"><path d="M196 238 Q260 268 324 238 Q372 248 392 292 L428 410 L372 410 L356 356 L356 410 L164 410 L164 356 L148 410 L92 410 L128 292 Q148 248 196 238Z"/></clipPath>
+        <path id="stitch" transform="scale(.83)" d="M0 0 Q1 6 5.5 9 L5.5 14 Q-1 10 -1 2Z M12 0 Q11 6 6.5 9 L6.5 14 Q13 10 13 2Z"/>
+      </defs>
+      <rect class="frame" x="40" y="20" width="440" height="610" rx="6"/>
+      <rect class="night" x="70" y="50" width="380" height="350"/>
+      <g clip-path="url(#outside)">
+        <g id="snow" aria-hidden="true"></g>
+        <g id="agent">
+          <g clip-path="url(#jumper)"><rect class="wool" x="80" y="230" width="360" height="190"/><g id="stitches"></g></g>
+          <rect class="collar" x="206" y="222" width="108" height="34" rx="16"/>
+          <ellipse class="brass" cx="260" cy="176" rx="62" ry="66"/>
+          <path class="shine" d="M222 160 Q226 132 250 124"/>
+          <g id="eyes"><circle cx="238" cy="176" r="6"/><circle cx="282" cy="176" r="6"/></g>
+          <path id="mouth" d="M242 206 Q260 214 278 206"/>
+          <path class="hat" d="M194 146 Q200 84 260 80 Q320 84 326 146 Q260 126 194 146Z"/>
+          <path class="brim" d="M190 150 Q260 122 330 150 L328 132 Q260 104 192 132Z"/>
+          <circle class="brim" cx="260" cy="74" r="15"/>
+        </g>
+      </g>
+      <rect class="leaf" x="70" y="400" width="380" height="220"/>
+      <rect class="panel" x="98" y="500" width="324" height="94" rx="3"/>
+      <rect class="sill" x="60" y="392" width="400" height="18" rx="3"/>
+      <g id="knockers">
+        <g class="knocker" transform="translate(160 456)"><circle r="8" cy="-16"/><path d="M-17 -8 A17 19 0 1 0 17 -8"/></g>
+        <g class="knocker" transform="translate(260 456)"><circle r="8" cy="-16"/><path d="M-17 -8 A17 19 0 1 0 17 -8"/></g>
+        <g class="knocker" transform="translate(360 456)"><circle r="8" cy="-16"/><path d="M-17 -8 A17 19 0 1 0 17 -8"/></g>
+      </g>
+      <text id="knocks-left" class="plate" x="260" y="555" text-anchor="middle">3 knocks left</text>
+    </svg>
+  </section>
+
+  <section class="side">
+    <div id="intro">
+      <h1>Three Knocks</h1>
+      <p>Your assistant starts each day with three chances to interrupt you. If a knock was worth it, it gets that knock back. If not, it loses one tomorrow, and the mistake is knitted into its jumper.</p>
+      <p id="sweater-text"></p>
+      <button id="start" class="main">Start a day at the door</button>
+      <p class="small">One minute. The day is made up, but the decisions are real: this is the same code that runs for its owner.</p>
+    </div>
+
+    <div id="knock" role="alertdialog" aria-labelledby="knock-title" aria-describedby="knock-why" hidden>
+      <p class="small" id="knock-when"></p>
+      <h2 id="knock-title"></h2>
+      <p id="knock-why"></p>
+      <p><strong>If you say nothing:</strong> <span id="knock-plan"></span></p>
+      <div class="buttons"><button id="worth" class="main">Worth it</button><button id="waste">Not worth it</button></div>
+      <div class="wait" id="wait" aria-hidden="true"><i></i></div>
+    </div>
+
+    <div id="evening" hidden>
+      <h2 id="evening-title"></h2>
+      <p id="evening-text"></p>
+      <button id="next" class="main">Start the next day</button>
+    </div>
+
+    <div id="log" hidden>
+      <h2 id="clock"></h2>
+      <p id="trouble" hidden></p>
+      <ol id="list"></ol>
+    </div>
+  </section>
+</main>
+<script type="module" src="page.js"></script>
+</body>
+</html>
