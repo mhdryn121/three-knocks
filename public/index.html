@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three Knocks</title>
-<meta name="description" content="A personal agent that may interrupt you three times a day, and has to earn each knock back.">
+<meta name="description" content="An assistant that may interrupt you three times a day and has to earn each knock back. Other sites’ assistants can ask it before they interrupt you.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
+<link rel="agent-manifest" href="agent-manifest.json">
 </head>
 <body>
 <main>
@@ -46,37 +47,77 @@
     </svg>
   </section>
 
-  <section class="side">
-    <div id="intro">
-      <h1>Three Knocks</h1>
-      <p>Your assistant starts each day with three chances to interrupt you. If a knock was worth it, it gets that knock back. If not, it loses one tomorrow, and the mistake is knitted into its jumper.</p>
-      <p id="sweater-text"></p>
-      <button id="start" class="main">Start a day at the door</button>
-      <p class="small">One minute. The day is made up, but the decisions are real: this is the same code that runs for its owner.</p>
-    </div>
+  <div class="side">
+    <section id="intro" aria-labelledby="title">
+      <h1 id="title">Three Knocks</h1>
+      <p>Every website is getting its own assistant, and every one of them will want your attention. This one starts the day with three knocks and has to earn each one back.</p>
+      <p>If a knock was worth it, it gets that knock back. If not, it loses one tomorrow, and the mistake is knitted into its jumper. <span id="sweater-text"></span></p>
+      <div class="buttons"><button id="start" class="main">Watch a made-up day</button><button id="try">Try it with your own day</button></div>
+      <p class="small">Watching takes about a minute. The day is made up, but the decisions are real.</p>
+    </section>
 
-    <div id="knock" role="alertdialog" aria-labelledby="knock-title" aria-describedby="knock-why" hidden>
+    <section id="knock" role="alertdialog" aria-labelledby="knock-title" aria-describedby="knock-why" hidden>
       <p class="small" id="knock-when"></p>
       <h2 id="knock-title"></h2>
       <p id="knock-why"></p>
-      <p><strong>If you say nothing:</strong> <span id="knock-plan"></span></p>
+      <p id="knock-silent"><strong>If you say nothing:</strong> <span id="knock-plan"></span></p>
       <div class="buttons"><button id="worth" class="main">Worth it</button><button id="waste">Not worth it</button></div>
       <div class="wait" id="wait" aria-hidden="true"><i></i></div>
-    </div>
+    </section>
 
-    <div id="evening" hidden>
+    <section id="evening" hidden>
       <h2 id="evening-title"></h2>
       <p id="evening-text"></p>
-      <button id="next" class="main">Start the next day</button>
-    </div>
+      <div class="buttons"><button id="next" class="main">Watch the next day</button><button id="mine">Try it with your own day</button></div>
+    </section>
 
-    <div id="log" hidden>
+    <section id="own" aria-labelledby="own-title" hidden>
+      <h2 id="own-title">What wants your attention?</h2>
+      <p id="night" class="small" hidden>It’s night, when only an emergency may knock. So that you can try the door, it works as if it were eight in the morning.</p>
+      <form id="thing">
+        <label class="wide">What is it? <input name="title" required maxlength="160" autocomplete="off" placeholder="The dentist has a free slot at four"></label>
+        <label>If you never heard about it <select name="stakes">
+          <option value="0">nothing would happen</option><option value="2">it would be a little annoying</option><option value="4" selected>I’d lose an hour or a little money</option><option value="6">I’d lose a day or real money</option><option value="8">it would do lasting harm</option><option value="10">someone could get hurt</option></select></label>
+        <label>It’s too late <select name="hours">
+          <option value="">never, there’s no deadline</option><option value="1">in an hour</option><option value="4">in a few hours</option><option value="20">tomorrow</option><option value="96">later this week</option></select></label>
+        <label>It’s about <select name="kind"></select></label>
+        <label class="tick"><input type="checkbox" name="human" checked> Only I can deal with it</label>
+        <div class="buttons"><button class="main">Bring it to the door</button><button type="button" id="undo" hidden>Undo that</button><button type="button" id="over">Start over</button></div>
+        <p class="small" id="said" role="status"></p>
+      </form>
+      <p class="small">Or give your whole day to <a href="#assistant">the assistant below</a>. The door is kept in this browser only.</p>
+    </section>
+
+    <section id="log" aria-labelledby="clock" hidden>
       <h2 id="clock"></h2>
-      <p id="trouble" hidden></p>
       <ol id="list"></ol>
-    </div>
-  </section>
+    </section>
+
+    <section id="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Hand it your whole day</h2>
+      <p>Paste what is waiting for you, and the assistant takes it all to the door. It can’t knock by itself: a separate doorkeeper scores each thing, fixed rules decide, and only you can say whether a knock was worth it.</p>
+      <p class="small">It runs in this browser with your own AI key. Your messages and the things at your door go to the AI provider you choose, so leave out anything private.</p>
+      <p class="small" id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load, and the door still works without it.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="settings"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+    </section>
+
+    <section id="others" aria-labelledby="others-heading">
+      <h2 id="others-heading">Your site’s assistant can ask first</h2>
+      <p>Any other assistant on the open agentic web can call this door before it interrupts someone. At noon on a normal day, with three knocks left, it would hear this:</p>
+      <ul id="asks"></ul>
+      <p>Add this address to your agent’s <code>tools</code>, and <code id="origin"></code> to <code>allowed_peers</code> in your manifest:</p>
+      <pre id="address" tabindex="0"></pre>
+      <p>Then tell your agent: “Before you interrupt the visitor with a question they didn’t ask for, ask Three Knocks whether it is worth it, and follow the answer.” It learns the verdict and the reason, and nothing about what a visitor keeps on this page.</p>
+      <p>Your visitor is asked before your site contacts this one, and can allow it for the whole visit. To avoid even that question, <a href="https://github.com/mhdryn121/three-knocks/blob/main/public/doorman.js">copy the rules</a>: one small file, free to use.</p>
+    </section>
+  </div>
 </main>
 <script type="module" src="page.js"></script>
+<script type="module" src="site.js"></script>
 </body>
 </html>

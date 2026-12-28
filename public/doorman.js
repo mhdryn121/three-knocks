@@ -1,4 +1,5 @@
-// The whole decision: is this worth one of today's knocks? Used by the agent on the Sprite and by the demo page.
+// The whole decision: is this worth one of today's knocks? The page, the assistant and other sites' assistants all run this file.
+// It needs nothing else, so you can copy it into your own agent.
 
 export const FULL = 3;       // knocks in a normal day
 export const OPENS = 8;      // no knocking before this hour
@@ -7,7 +8,7 @@ export const BOTHER = 3;     // what any interruption costs the owner, on the sa
 export const EMERGENCY = 9;  // from here a knock may be borrowed from tomorrow
 const STEP = 0.25;           // hours
 
-// Until the agent has three days of your own history, it assumes a day like this.
+// Until the door has three days of your own history, it assumes a day like this.
 const USUAL_VALUES = [1, 1, 2, 2, 3, 4, 5, 6, 8, 9];
 const USUAL_RATE = 0.7; // things an hour that need a person
 
@@ -76,7 +77,7 @@ export class Doorman {
     s.matters.push(m);
     if (!m.human) return Object.assign(m, { state: 'handled', why: 'I could do this without you.' });
 
-    m.value = round(m.stakes * costOfWaiting(m.hours, Math.max(0, NOTE - hour)) * this.trust(m.kind));
+    m.value = round(m.stakes * costOfWaiting(m.hours, NOTE - hour + (hour < NOTE ? 0 : 24)) * this.trust(m.kind));
     const price = this.price(hour), awake = hour >= OPENS && hour < NOTE;
     m.price = Number.isFinite(price) ? round(price) : null;
     if (awake && m.value > price) {
@@ -118,3 +119,10 @@ export class Doorman {
 }
 
 const round = (x) => Math.round(x * 10) / 10;
+
+/** The same decision as a question: what would the door do with this? Changes nothing. */
+export function weigh({ stakes, hours = null, human = true, kind = 'other' }, hour, state = freshState(0)) {
+  const { state: decided, value, price, why } = new Doorman(structuredClone(state)).receive({ kind, stakes, hours, human }, hour);
+  return { verdict: VERDICTS[decided], worth_to_them: value, price_of_a_knock: price, why };
+}
+export const VERDICTS = { open: 'knock', noted: 'evening note', handled: 'no person needed' };

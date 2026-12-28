@@ -1,9 +1,14 @@
 {
   "name": "three-knocks",
-  "version": "1.0.0",
-  "description": "A personal agent that may interrupt you three times a day, and has to earn each knock back.",
+  "version": "2.0.0",
+  "description": "An assistant that may interrupt you three times a day and has to earn each knock back. Other sites’ assistants can ask it first.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" },
-  "scripts": { "start": "node server.js", "demo": "node server.js --demo", "test": "node --test" }
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "build": "node ../agentic-web/skills/agentify-website/scripts/build_network.mjs public/three_knocks.hocon --manifest public/agent-manifest.json"
+  }
 }

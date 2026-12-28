@@ -1,0 +1,52 @@
+{
+  "brand": "Three Knocks",
+  "networks": [
+    {
+      "name": "three_knocks",
+      "front_man": "three_knocks_assistant",
+      "hocon": "./three_knocks.network.json",
+      "description": "Hand me what is waiting for you. At most three things a day may interrupt you, and the rest goes in one evening note.",
+      "tags": ["attention", "interruptions", "consent"],
+      "sample_queries": [
+        "Sort my day: the dentist has a free slot at four today, my landlord wants a yes or no on the lease by Friday, a shop is having a sale, and my cousin sent holiday photos.",
+        "Is it worth interrupting someone to ask if they want our newsletter?",
+        "A booking site wants to ask its visitor for a passport number within the hour or the seat is lost. Should it interrupt them?",
+        "What is waiting at my door, and why didn't the rest knock?",
+        "Mark that last knock as worth it for me."
+      ]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Calls no other site. Any site may call this network and its one shared read." },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "three_knocks",
+    "front_man": "three_knocks_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#1d4e5a" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "three_knocks", "front_man": "three_knocks_assistant", "aliases": ["three_knocks", "three_knocks_assistant"], "url": "three_knocks" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["read_the_door", "bring_to_the_door", "weigh_interruption"]
+  }
+}

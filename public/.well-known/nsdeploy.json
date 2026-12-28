@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "three_knocks",
+      "front_man": "three_knocks_assistant",
+      "aliases": [
+        "three_knocks",
+        "three_knocks_assistant"
+      ],
+      "url": "three_knocks"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

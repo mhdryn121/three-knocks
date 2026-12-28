@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "three_knocks"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
