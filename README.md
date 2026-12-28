@@ -1,7 +1,5 @@
 # Three Knocks
 
-**[Try the demo](https://mhdryn121.github.io/three-knocks/)** (one minute, nothing to install)
-
 A personal agent that starts each day with three chances to interrupt you, and has to earn each one back.
 
 It lives on a Fly.io Sprite and reads your GitHub notifications through a Sprites connector. Most of them it handles or saves for one evening note. When something can't wait, it knocks: it opens an issue in a private repository of yours, says why now, and says what it will do if you don't answer.
