@@ -7,11 +7,11 @@ const WEEK = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 
 const THING = {
   what: { type: 'string', minLength: 1, maxLength: 160, description: 'What it is, in the person’s own words, with any deadline. Leave out names, emails and numbers that identify someone.' },
   kind: { type: 'string', enum: KINDS, description: 'The nearest kind.' },
-  stakes: { type: 'number', minimum: 0, maximum: 10, description: 'What is lost if the person never hears of it. 0 nothing, 2 a small annoyance, 4 an hour or a little money, 6 a day, real money or a chance that is hard to get again, 8 lasting harm to money, work or a relationship, 10 danger.' },
+  stakes: { type: 'number', minimum: 0, maximum: 10, description: 'What is lost if the person never hears of it. 0 nothing, 2 a small annoyance, 4 an hour or a little money, 6 a day, real money, or a place or chance that will go to someone else, 8 lasting harm to money, work or a relationship, 10 danger.' },
   deadline: { type: 'string', enum: ['none', 'today', 'tomorrow', ...WEEK.slice(1), WEEK[0], 'later'], description: 'The last day that hearing of it still helps, as they said it. The door knows the time and works out what is left. "later" is more than a week away. "none" only when no day, time or hurry is mentioned.' },
   deadline_time: { type: 'string', maxLength: 5, description: 'The clock time on that day, if they gave one, on the 24-hour clock: "at four" in the afternoon is 16:00.' },
   hours_left: { type: 'number', minimum: 0, maximum: 168, description: 'Only when they gave a length of time instead of a clock time: 1 for "within the hour".' },
-  needs_person: { type: 'boolean', description: 'True only when a choice or act of this very person is needed. False when an assistant could simply do it or drop it.' },
+  needs_person: { type: 'boolean', description: 'False only for a chore that an assistant can finish alone. True when they must choose or act, and for anything meant for them to see, such as news from family.' },
 };
 const required = ['what', 'kind', 'stakes', 'deadline', 'needs_person'];
 
