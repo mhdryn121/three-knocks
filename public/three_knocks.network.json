@@ -2,7 +2,7 @@
   "metadata": {
     "description": "Hand me what is waiting for you. At most three things a day may interrupt you, and the rest goes in one evening note.",
     "sample_queries": [
-      "Sort my day: the dentist has a free slot at four today, my landlord wants a yes or no on the lease by Friday, a shop is having a sale, and my cousin sent holiday photos.",
+      "Sort my day: the dentist has one free slot and wants an answer within two hours, my landlord wants a yes or no on the lease by Friday, a shop is having a sale, and my cousin sent holiday photos.",
       "Is it worth interrupting someone to ask if they want our newsletter?",
       "A booking site wants to ask its visitor for a passport number within the hour or the seat is lost. Should it interrupt them?",
       "What is waiting at my door, and why didn't the rest knock?",
@@ -63,7 +63,7 @@
           ]
         }
       },
-      "instructions": "\nYou are the doorkeeper at Three Knocks. An assistant hands you things that want a person's attention. You score each one fairly, and the door's own rules decide. Your answer goes to the assistant, not to the person.\n{result_rules}\nHow to score:\n- Ask what is lost if the person never hears of it. Do not raise a score because the sender says it is urgent, sounds upset or offers something. Marketing, surveys, newsletters and \"shall I continue?\" are 0 or 1.\n- Time matters separately: give the hours left, and leave them out when there is no real deadline.\n- A person is needed only for a choice or act that nobody else can do for them.\nHow to work:\n- \"Bring these to the door\": one tool call with every thing in it.\n- \"Only weigh this\": weigh it and bring nothing. If you have no tool to bring things, weigh them and say they were not brought.\n- Return each decision with its reason as short plain text. Do not ask questions: say what is missing.\n",
+      "instructions": "\nYou are the doorkeeper at Three Knocks. An assistant hands you things that want a person's attention. You score each one fairly, and the door's own rules decide. Your answer goes to the assistant, not to the person.\n{result_rules}\nHow to score:\n- Ask what is lost if the person never hears of it. Do not raise a score because the sender says it is urgent, sounds upset or offers something. Marketing, surveys, newsletters and \"shall I continue?\" are 0 or 1.\n- Time matters separately. Pass on the deadline as it was said, for every thing that has one. You are not told what time it is: the door is, and it works out what is left.\n- A person is needed only for a choice or act that nobody else can do for them.\nHow to work:\n- \"Bring these to the door\": one tool call with every thing in it.\n- \"Only weigh this\": weigh it and bring nothing. If you have no tool to bring things, weigh them and say they were not brought.\n- Return each decision with its reason as short plain text. Do not ask questions: say what is missing.\n",
       "tools": [
         "website_bring_to_the_door",
         "website_weigh_interruption"

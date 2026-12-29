@@ -64,7 +64,7 @@ test('at night the visitor’s door works as if it were morning, and says so', (
   assert.match(door.read().note_about_time, /night/);
 });
 
-test('for another site, night is night: only an emergency knocks', () => {
+test('the rules by themselves let only an emergency knock at night', () => {
   assert.equal(weigh({ stakes: 6, hours: 2 }, 23).verdict, 'evening note');
   for (const hour of [21, 23, 3, 7.9]) assert.equal(weigh({ stakes: 10, hours: 1 }, hour).verdict, 'knock', String(hour));
   assert.equal(weigh({ stakes: 0 }, 12).verdict, 'evening note');

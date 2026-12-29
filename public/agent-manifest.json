@@ -8,7 +8,7 @@
       "description": "Hand me what is waiting for you. At most three things a day may interrupt you, and the rest goes in one evening note.",
       "tags": ["attention", "interruptions", "consent"],
       "sample_queries": [
-        "Sort my day: the dentist has a free slot at four today, my landlord wants a yes or no on the lease by Friday, a shop is having a sale, and my cousin sent holiday photos.",
+        "Sort my day: the dentist has one free slot and wants an answer within two hours, my landlord wants a yes or no on the lease by Friday, a shop is having a sale, and my cousin sent holiday photos.",
         "Is it worth interrupting someone to ask if they want our newsletter?",
         "A booking site wants to ask its visitor for a passport number within the hour or the seat is lost. Should it interrupt them?",
         "What is waiting at my door, and why didn't the rest knock?",

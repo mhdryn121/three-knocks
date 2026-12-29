@@ -4,6 +4,6 @@ import { READ, BRING, WEIGH, thing } from './actions.js';
 
 export function registerActions(actions) {
   actions.register({ ...READ, execute: () => door.read() });
-  actions.register({ ...BRING, execute: ({ things }) => door.bring(things.map(thing)) });
-  actions.register({ ...WEIGH, execute: ({ hour, knocks_left, ...rest }) => door.weigh({ ...thing(rest), hour, knocks_left }) });
+  actions.register({ ...BRING, execute({ things }) { const clock = door.clock(); return door.bring(things.map((t) => thing(t, clock))); } });
+  actions.register({ ...WEIGH, execute: ({ knocks_left, ...said }) => door.weigh({ ...thing(said, door.clock()), knocks_left }) });
 }

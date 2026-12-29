@@ -6,9 +6,9 @@ import { WEIGH, thing } from '../actions.js';
 export function registerActions(actions) {
   actions.register({
     ...WEIGH, availability: 'bridge', callerOrigins: ['*'],
-    execute({ hour, knocks_left, ...rest }) {
-      const now = new Date();
-      return new Door().weigh({ ...thing(rest), hour: hour ?? now.getHours() + now.getMinutes() / 60, knocks_left });
+    execute({ knocks_left, ...said }) {
+      const door = new Door();
+      return door.weigh({ ...thing(said, door.clock()), knocks_left });
     },
   });
 }

@@ -19,7 +19,7 @@ export class Door {
   /** At night the door would only take notes, which is no way to try it, so it works as if the day just began. */
   clock() {
     const d = this.now(), hour = d.getHours() + d.getMinutes() / 60, night = hour < OPENS || hour >= NOTE;
-    return { day: `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, hour: night ? OPENS : hour, night };
+    return { day: `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, weekday: d.getDay(), hour: night ? OPENS : hour, night };
   }
 
   wake() {
@@ -40,7 +40,7 @@ export class Door {
     for (const { title, stakes, hours } of things) {
       if (!title?.trim()) return no('Each thing needs a few words saying what it is.');
       if (!(stakes >= 0 && stakes <= 10)) return no(`Say how bad it is to miss “${title.trim()}”, from 0 to 10.`);
-      if (hours != null && !(hours >= 0)) return no(`The time left for “${title.trim()}” can’t be below zero.`);
+      if (hours != null && !(hours >= 0)) return no(passed(title.trim(), hour));
     }
     if (this.state.matters.length + things.length > ROOM) return no(`The door keeps ${ROOM} things a day, and it is full. Start over to make room.`);
     this.before = structuredClone(this.state);
@@ -53,9 +53,10 @@ export class Door {
     return { ok: true, decided: decided.map(tell), knocks_left: this.state.knocks };
   }
 
-  /** What the door would do, without doing it. Another assistant can give its own hour and the knocks it has left. */
+  /** What the door would do, without doing it. Another assistant can give the knocks it has left. */
   weigh({ hour, knocks_left: knocks, ...thing }) {
     const clock = this.wake();
+    if (thing.hours != null && !(thing.hours >= 0)) return no(passed(thing.title, clock.hour));
     return weigh(thing, hour ?? clock.hour, { ...this.state, knocks: knocks ?? this.state.knocks });
   }
 
@@ -90,8 +91,9 @@ export class Door {
 }
 
 const no = (reason) => ({ ok: false, reason });
+const passed = (title, hour) => `The deadline for “${title}” has passed or can’t be read: it is ${clockText(hour)} at the door. Use the 24-hour clock, such as 16:00, or deadline none.`;
 const ANSWERS = { worth: 'knock, and the person said it was worth it', waste: 'knock, and the person said it was not worth it', silent: 'knock, not answered' };
-const tell = (m) => ({ what: m.title, decision: VERDICTS[m.state] ?? ANSWERS[m.state], waiting_for_an_answer: m.state === 'open', why: m.why });
+const tell = (m) => ({ what: m.title, decision: VERDICTS[m.state] ?? ANSWERS[m.state], ...(m.state === 'open' && { waiting_for_an_answer: true }), why: m.why });
 export const clockText = (h) => `${Math.floor(h)}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`;
 
 /** The page's one door. */
