@@ -49,7 +49,7 @@ export const BRING = {
     type: 'object', additionalProperties: false, required: ['things'],
     properties: { things: { type: 'array', minItems: 1, maxItems: MOST, items: {
       type: 'object', additionalProperties: false, required,
-      properties: { ...THING, plan: { type: 'string', maxLength: 160, description: 'What you suggest if the person stays silent, in one short sentence.' } },
+      properties: { ...THING, plan: { type: 'string', maxLength: 160, description: 'What will happen if the person says nothing, in one short sentence, such as "The seat goes to someone else." You cannot act for them.' } },
     } } },
   },
 };
